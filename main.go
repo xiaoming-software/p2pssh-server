@@ -14,19 +14,25 @@ import (
 )
 
 func usage() {
-	fmt.Fprintf(os.Stderr, `P2P SSH 转发服务端（webrpc）
+	fmt.Fprintf(os.Stderr, `p2pssh-server — P2P remote shell / SSH forward (webrpc)
 
-只负责把对端 SSH 隧道流量转发到本机 SSH 端口，不做鉴权与终端。
+Connect with File2File Desktop → P2P SSH. In-app shell uses a local PTY;
+external ssh -p forwards to the local SSH port.
 
-用法:
-  p2pssh-server --token TOKEN --passwd PASSWD --permission PERMISSION [选项]
+Usage:
+  p2pssh-server --token TOKEN --passwd PASSWD --permission PERMISSION [options]
 
-参数:
-  --token         webrpc token（必填）
-  --passwd        webrpc token 密码（必填）
-  --permission    webrpc 口令，对端 OpenSession 时需提供（必填）
-  --ssh-host      本机 SSH 监听地址（默认 127.0.0.1）
-  --ssh-port      本机 SSH 端口（默认 22）
+Flags:
+  --token         webrpc token (required)
+  --passwd        webrpc token password (required)
+  --permission    webrpc permission required by the peer OpenSession (required)
+  --ssh-host      local SSH host for tcp mode (default 127.0.0.1)
+  --ssh-port      local SSH port for tcp mode (default 22)
+
+中文:
+  基于 webrpc 的 P2P 远程终端 / SSH 转发服务端。
+  客户端使用 File2File 桌面端「P2P SSH」。
+  应用内终端走 shell PTY；外部 ssh -p 走本机端口转发。
 `)
 }
 

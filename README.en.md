@@ -86,19 +86,6 @@ Always `CGO_ENABLED=0`. Binaries land in `dist/`:
 
 The webrpc runtime library is embedded from `sdk/`; no extra shared libraries to ship.
 
-## Publish to GitHub Release
-
-Run `./build.sh` first, then:
-
-```bash
-# Edit VERSION at the top of scripts/publish-release.sh, or override:
-VERSION=0.1.0 ./scripts/publish-release.sh
-# Package only (no upload):
-# ./scripts/publish-release.sh --dry-run
-```
-
-Requires `gh` installed and logged in (`brew install gh && gh auth login`).
-
 ## Run
 
 ```bash

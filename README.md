@@ -86,19 +86,6 @@ chmod +x build.sh
 
 webrpc 动态库已从 `sdk/` 嵌入。
 
-## 发布到 GitHub Release
-
-先 `./build.sh`，再：
-
-```bash
-# 在 scripts/publish-release.sh 顶部改 VERSION，或临时覆盖
-VERSION=0.1.0 ./scripts/publish-release.sh
-# 只打包不上传：
-# ./scripts/publish-release.sh --dry-run
-```
-
-需已安装并登录 `gh`（`brew install gh && gh auth login`）。
-
 ## 运行
 
 ```bash
